@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="icon" type="image/png" href="zohal.fav.jpg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Classroom - Master Programming Excellence</title>
+    
+    <!-- PWA meta tags for offline support -->
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Pocket Classroom - Your offline learning companion for Java programming">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pocket Classroom">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: 0.5rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        
+        .motivational-quote {
+            font-style: italic;
+            color: var(--warning-color);
+            font-size: 1.1rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            border-left: 4px solid var(--warning-color);
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 0.5rem;
+        }
+        
+        /* Cards */
+        .custom-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Lesson Cards */
+        .lesson-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-card:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .lesson-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .lesson-content {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .lesson-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lesson-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .lesson-content p, .lesson-content ul {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        .lesson-content ul {
+            padding-left: 1.5rem;
+        }
+        
+        .lesson-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #58a6ff;
+            overflow-x: auto;
+        }
+        
+        .progress-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+        
+        .badge-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+        
+        .badge-in-progress {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .badge-not-started {
+            background: rgba(100, 116, 139, 0.2);
+            color: var(--text-secondary);
+        }
+        
+        /* Flashcard */
+        .flashcard {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.6s ease;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        
+        .flashcard:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .flashcard.flipped .flashcard-front {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard.flipped .flashcard-back {
+            transform: rotateY(0deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            transition: transform 0.6s ease;
+            position: absolute;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-question {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .flashcard-answer {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* Quiz */
+        .quiz-question {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .answer-option {
+            background: rgba(15, 23, 42, 0.5);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .answer-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .answer-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.2);
+        }
+        
+        .answer-option.correct {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        .answer-option.incorrect {
+            border-color: var(--danger-color);
+            background: rgba(239, 68, 68, 0.2);
+        }
+        
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .btn-custom {
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .score-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        /* Utilities */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stats-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive improvements for mobile */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .flashcard {
+                min-height: 250px;
+                padding: 2rem 1rem;
+            }
+            
+            .custom-card {
+                padding: 1.5rem;
+            }
+            
+            .lesson-card {
+                padding: 1rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .stats-number {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .btn-custom {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .flashcard-question {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* styles for file upload section */
+        .upload-zone {
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-zone:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .upload-zone.dragover {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .imported-lessons {
+            margin-top: 2rem;
+        }
+        
+        .imported-lesson-item {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .delete-lesson-btn {
+            background: var(--danger-color);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .delete-lesson-btn:hover {
+            background: #dc2626;
+        }
+        
+        /* offline indicator */
+        .offline-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--warning-color);
+            color: var(--dark-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .offline-indicator.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Offline indicator -->
+    <div class="offline-indicator" id="offlineIndicator">
+        <i class="bi bi-wifi-off"></i> Offline Mode
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-mortarboard"></i> Pocket Classroom</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('home')">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('library')">
+                            <i class="bi bi-book"></i> Library
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('flashcards')">
+                            <i class="bi bi-card-text"></i> Flashcards
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('quiz')">
+                            <i class="bi bi-question-circle"></i> Quiz
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="container">
+            <div class="hero-section">
+                <h1 class="hero-title">Pocket Classroom</h1>
+                <p class="hero-subtitle">
+                    Embark on a transformative journey through the world of Java development. 
+                    From fundamental concepts to advanced techniques, build the skills that power enterprise applications worldwide.
+                </p>
+                <div class="motivational-quote">
+                    <i class="bi bi-quote"></i>
+                    "The only way to learn a new programming language is by writing programs in it." - Dennis Ritchie
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number" id="lessonsCompleted">0</div>
+                        <div class="stats-label">Lessons Completed</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number" id="flashcardsReviewed">0</div>
+                        <div class="stats-label">Flashcards Reviewed</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number" id="quizzesTaken">0</div>
+                        <div class="stats-label">Quizzes Taken</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="custom-card" onclick="showSection('library')">
+                        <div class="card-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h3>Comprehensive Library</h3>
+                        <p class="lesson-description">
+                            Access structured lessons covering Java fundamentals, OOP principles, data structures, and advanced topics.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card" onclick="showSection('flashcards')">
+                        <div class="card-icon">
+                            <i class="bi bi-card-text"></i>
+                        </div>
+                        <h3>Interactive Flashcards</h3>
+                        <p class="lesson-description">
+                            Reinforce your knowledge with carefully crafted flashcards that test your understanding of key concepts.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card" onclick="showSection('quiz')">
+                        <div class="card-icon">
+                            <i class="bi bi-question-circle"></i>
+                        </div>
+                        <h3>Practice Quizzes</h3>
+                        <p class="lesson-description">
+                            Challenge yourself with comprehensive quizzes designed to assess and strengthen your Java expertise.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-book"></i> Java Learning Library
+            </h2>
+            <p class="text-center text-secondary mb-5">
+                "Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X
+            </p>
+
+            <!-- File upload section -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">
+                            <i class="bi bi-cloud-upload"></i>
+                        </div>
+                        <h4>Import Your Own Lessons</h4>
+                        <p class="text-secondary">
+                            Click to browse or drag and drop text files (.txt, .md, .html)
+                        </p>
+                        <input type="file" id="fileInput" class="file-input" accept=".txt,.md,.html" multiple>
+                    </div>
+                    
+                    <div class="imported-lessons" id="importedLessons"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Lesson 1: Variables -->
+                    <div class="lesson-card" onclick="toggleLesson('lesson1')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="lesson-title">
+                                    <i class="bi bi-1-circle"></i> What is a Variable?
+                                    <span class="progress-badge badge-completed" id="lesson1-badge">Completed</span>
+                                </h3>
+                                <p class="lesson-description">
+                                    Understanding the foundation of data storage in Java programming
+                                </p>
+                            </div>
+                            <i class="bi bi-chevron-down" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="lesson-content" id="lesson1-content">
+                            <h4>Introduction to Variables</h4>
+                            <p>
+                                A variable is a container that holds data that can be changed during program execution. 
+                                Think of it as a labeled box where you can store information and retrieve it later.
+                            </p>
+                            
+                            <h4>Key Concepts:</h4>
+                            <ul>
+                                <li><strong>Declaration:</strong> Telling Java about the variable's name and type</li>
+                                <li><strong>Initialization:</strong> Assigning an initial value to the variable</li>
+                                <li><strong>Data Types:</strong> Specifying what kind of data the variable can hold</li>
+                            </ul>
+                            
+                            <h4>Example Code:</h4>
+                            <div class="code-block">
+// Variable declaration and initialization<br>
+int age = 25;<br>
+String name = "John Doe";<br>
+double salary = 50000.50;<br>
+boolean isStudent = true;<br>
+<br>
+// Using variables<br>
+System.out.println("Name: " + name);<br>
+System.out.println("Age: " + age);
+                            </div>
+                            
+                            <p>
+                                Variables are essential for storing user input, calculation results, and managing program state. 
+                                Mastering variables is your first step toward becoming a proficient Java developer.
+                            </p>
+                            
+                            <button class="btn btn-primary-custom btn-custom mt-3" onclick="markLessonComplete('lesson1')">
+                                <i class="bi bi-check-circle"></i> Mark as Complete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lesson 2: Data Types -->
+                    <div class="lesson-card" onclick="toggleLesson('lesson2')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="lesson-title">
+                                    <i class="bi bi-2-circle"></i> Java Data Types
+                                    <span class="progress-badge badge-in-progress" id="lesson2-badge">In Progress</span>
+                                </h3>
+                                <p class="lesson-description">
+                                    Exploring primitive and reference data types in Java
+                                </p>
+                            </div>
+                            <i class="bi bi-chevron-down" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="lesson-content" id="lesson2-content">
+                            <h4>Understanding Data Types</h4>
+                            <p>
+                                Java is a strongly-typed language, meaning every variable must have a declared type. 
+                                Data types define the size and type of values that can be stored.
+                            </p>
+                            
+                            <h4>Primitive Data Types:</h4>
+                            <ul>
+                                <li><strong>byte:</strong> 8-bit integer (-128 to 127)</li>
+                                <li><strong>short:</strong> 16-bit integer (-32,768 to 32,767)</li>
+                                <li><strong>int:</strong> 32-bit integer (most commonly used)</li>
+                                <li><strong>long:</strong> 64-bit integer (for large numbers)</li>
+                                <li><strong>float:</strong> 32-bit floating-point number</li>
+                                <li><strong>double:</strong> 64-bit floating-point number (more precise)</li>
+                                <li><strong>boolean:</strong> true or false values</li>
+                                <li><strong>char:</strong> Single 16-bit Unicode character</li>
+                            </ul>
+                            
+                            <h4>Example Code:</h4>
+                            <div class="code-block">
+// Primitive data types<br>
+byte smallNumber = 100;<br>
+int count = 1000;<br>
+long population = 7800000000L;<br>
+float price = 19.99f;<br>
+double pi = 3.14159265359;<br>
+boolean isActive = true;<br>
+char grade = 'A';<br>
+<br>
+// Reference type<br>
+String message = "Hello, Java!";
+                            </div>
+                            
+                            <button class="btn btn-primary-custom btn-custom mt-3" onclick="markLessonComplete('lesson2')">
+                                <i class="bi bi-check-circle"></i> Mark as Complete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lesson 3: Control Structures -->
+                    <div class="lesson-card" onclick="toggleLesson('lesson3')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="lesson-title">
+                                    <i class="bi bi-3-circle"></i> Control Structures
+                                    <span class="progress-badge badge-not-started" id="lesson3-badge">Not Started</span>
+                                </h3>
+                                <p class="lesson-description">
+                                    Making decisions and controlling program flow with if-else and loops
+                                </p>
+                            </div>
+                            <i class="bi bi-chevron-down" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="lesson-content" id="lesson3-content">
+                            <h4>Decision Making in Java</h4>
+                            <p>
+                                Control structures allow your program to make decisions and repeat actions. 
+                                They are the building blocks of program logic and algorithm implementation.
+                            </p>
+                            
+                            <h4>If-Else Statements:</h4>
+                            <div class="code-block">
+int score = 85;<br>
+<br>
+if (score >= 90) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Grade: A");<br>
+} else if (score >= 80) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Grade: B");<br>
+} else if (score >= 70) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Grade: C");<br>
+} else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Grade: F");<br>
+}
+                            </div>
+                            
+                            <h4>Loops:</h4>
+                            <div class="code-block">
+// For loop<br>
+for (int i = 1; i <= 5; i++) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Count: " + i);<br>
+}<br>
+<br>
+// While loop<br>
+int count = 0;<br>
+while (count < 3) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Iteration: " + count);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;count++;<br>
+}
+                            </div>
+                            
+                            <button class="btn btn-primary-custom btn-custom mt-3" onclick="markLessonComplete('lesson3')">
+                                <i class="bi bi-check-circle"></i> Mark as Complete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lesson 4: Methods -->
+                    <div class="lesson-card" onclick="toggleLesson('lesson4')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="lesson-title">
+                                    <i class="bi bi-4-circle"></i> Methods and Functions
+                                    <span class="progress-badge badge-not-started" id="lesson4-badge">Not Started</span>
+                                </h3>
+                                <p class="lesson-description">
+                                    Creating reusable code blocks with methods and parameters
+                                </p>
+                            </div>
+                            <i class="bi bi-chevron-down" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="lesson-content" id="lesson4-content">
+                            <h4>Understanding Methods</h4>
+                            <p>
+                                Methods are reusable blocks of code that perform specific tasks. 
+                                They help organize code, reduce repetition, and make programs more maintainable.
+                            </p>
+                            
+                            <h4>Method Structure:</h4>
+                            <ul>
+                                <li><strong>Return Type:</strong> What the method gives back (void if nothing)</li>
+                                <li><strong>Method Name:</strong> Descriptive identifier for the method</li>
+                                <li><strong>Parameters:</strong> Input values the method receives</li>
+                                <li><strong>Method Body:</strong> The code that executes</li>
+                            </ul>
+                            
+                            <h4>Example Code:</h4>
+                            <div class="code-block">
+// Method with return value<br>
+public static int addNumbers(int a, int b) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return a + b;<br>
+}<br>
+<br>
+// Method without return value<br>
+public static void greetUser(String name) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hello, " + name + "!");<br>
+}<br>
+<br>
+// Using methods<br>
+int sum = addNumbers(10, 20);<br>
+greetUser("Alice");
+                            </div>
+                            
+                            <button class="btn btn-primary-custom btn-custom mt-3" onclick="markLessonComplete('lesson4')">
+                                <i class="bi bi-check-circle"></i> Mark as Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section id="flashcards" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-card-text"></i> Java Flashcards
+            </h2>
+            <p class="text-center text-secondary mb-5">
+                "Repetition is the mother of learning, the father of action, which makes it the architect of accomplishment."
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question" id="flashcard-question">
+                                What is a variable in Java?
+                            </div>
+                            <p class="text-secondary mt-3">
+                                <i class="bi bi-hand-index"></i> Click to reveal answer
+                            </p>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer" id="flashcard-answer">
+                                A variable is a container that holds data which can be changed during program execution. 
+                                It has a name, a data type, and a value. Variables are used to store information 
+                                that your program needs to remember and manipulate.
+                            </div>
+                            <p class="text-secondary mt-3">
+                                <i class="bi bi-hand-index"></i> Click to see question
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary-custom btn-custom me-2" onclick="previousCard()">
+                            <i class="bi bi-arrow-left"></i> Previous
+                        </button>
+                        <span class="text-secondary mx-3">
+                            Card <span id="current-card">1</span> of <span id="total-cards">8</span>
+                        </span>
+                        <button class="btn btn-primary-custom btn-custom ms-2" onclick="nextCard()">
+                            Next <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-question-circle"></i> Java Knowledge Quiz
+            </h2>
+            <p class="text-center text-secondary mb-5">
+                "The beautiful thing about learning is that no one can take it away from you." - B.B. King
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div id="quiz-container">
+                        <!-- Quiz questions will be dynamically loaded here -->
+                    </div>
+
+                    <div class="text-center mt-4" id="quiz-controls">
+                        <button class="btn btn-primary-custom btn-custom" onclick="submitQuiz()">
+                            <i class="bi bi-check-circle"></i> Submit Quiz
+                        </button>
+                    </div>
+
+                    <div id="quiz-results" style="display: none;">
+                        <div class="score-display">
+                            <h3>Quiz Complete!</h3>
+                            <div class="score-number" id="final-score">0/0</div>
+                            <p>Keep up the excellent work! Every question brings you closer to mastery.</p>
+                            <button class="btn btn-primary-custom btn-custom mt-3" onclick="resetQuiz()">
+                                <i class="bi bi-arrow-clockwise"></i> Retake Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => console.log('[v0] Service Worker registered'))
+                    .catch(err => console.log('[v0] Service Worker registration failed:', err));
+            });
+        }
+
+        window.addEventListener('online', () => {
+            document.getElementById('offlineIndicator').classList.remove('show');
+        });
+
+        window.addEventListener('offline', () => {
+            document.getElementById('offlineIndicator').classList.add('show');
+        });
+
+        // Check initial state
+        if (!navigator.onLine) {
+            document.getElementById('offlineIndicator').classList.add('show');
+        }
+
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const importedLessonsContainer = document.getElementById('importedLessons');
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Highlight drop zone when dragging over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, () => {
+                uploadZone.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, () => {
+                uploadZone.classList.remove('dragover');
+            }, false);
+        });
+
+        // Handle dropped files
+        uploadZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        }, false);
+
+        // Handle selected files
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            [...files].forEach(file => {
+                if (file.type === 'text/plain' || file.type === 'text/markdown' || file.type === 'text/html' || file.name.endsWith('.md') || file.name.endsWith('.txt')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const content = e.target.result;
+                        saveImportedLesson(file.name, content);
+                    };
+                    reader.readAsText(file);
+                } else {
+                    alert('Please upload text files only (.txt, .md, .html)');
+                }
+            });
+        }
+
+        function saveImportedLesson(filename, content) {
+            const importedLessons = JSON.parse(localStorage.getItem('importedLessons') || '[]');
+            const lessonId = 'imported_' + Date.now();
+            
+            importedLessons.push({
+                id: lessonId,
+                filename: filename,
+                content: content,
+                dateImported: new Date().toISOString()
+            });
+            
+            localStorage.setItem('importedLessons', JSON.stringify(importedLessons));
+            displayImportedLessons();
+        }
+
+        function displayImportedLessons() {
+            const importedLessons = JSON.parse(localStorage.getItem('importedLessons') || '[]');
+            
+            if (importedLessons.length === 0) {
+                importedLessonsContainer.innerHTML = '';
+                return;
+            }
+            
+            importedLessonsContainer.innerHTML = '<h5 class="mb-3"><i class="bi bi-file-earmark-text"></i> Imported Lessons</h5>';
+            
+            importedLessons.forEach(lesson => {
+                const lessonDiv = document.createElement('div');
+                lessonDiv.className = 'lesson-card';
+                lessonDiv.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div style="flex: 1;" onclick="toggleLesson('${lesson.id}')">
+                            <h3 class="lesson-title">
+                                <i class="bi bi-file-text"></i> ${lesson.filename}
+                                <span class="progress-badge badge-completed" id="${lesson.id}-badge">Imported</span>
+                            </h3>
+                            <p class="lesson-description">
+                                Imported on ${new Date(lesson.dateImported).toLocaleDateString()}
+                            </p>
+                        </div>
+                        <button class="delete-lesson-btn" onclick="deleteImportedLesson('${lesson.id}', event)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                    <div class="lesson-content" id="${lesson.id}-content">
+                        <div style="white-space: pre-wrap; color: var(--text-secondary); line-height: 1.8;">
+                            ${escapeHtml(lesson.content)}
+                        </div>
+                        <button class="btn btn-primary-custom btn-custom mt-3" onclick="markLessonComplete('${lesson.id}')">
+                            <i class="bi bi-check-circle"></i> Mark as Complete
+                        </button>
+                    </div>
+                `;
+                importedLessonsContainer.appendChild(lessonDiv);
+            });
+        }
+
+        function deleteImportedLesson(lessonId, event) {
+            event.stopPropagation();
+            if (confirm('Are you sure you want to delete this lesson?')) {
+                let importedLessons = JSON.parse(localStorage.getItem('importedLessons') || '[]');
+                importedLessons = importedLessons.filter(lesson => lesson.id !== lessonId);
+                localStorage.setItem('importedLessons', JSON.JSON.stringify(importedLessons));
+                displayImportedLessons();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.closest('.nav-link').classList.add('active');
+            
+            // Initialize quiz if quiz section is shown
+            if (sectionId === 'quiz') {
+                loadQuiz();
+            }
+        }
+
+        // Lesson Management
+        function toggleLesson(lessonId) {
+            const content = document.getElementById(lessonId + '-content');
+            const allContents = document.querySelectorAll('.lesson-content');
+            
+            // Close all other lessons
+            allContents.forEach(c => {
+                if (c.id !== lessonId + '-content') {
+                    c.classList.remove('active');
+                }
+            });
+            
+            // Toggle current lesson
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                saveReadLesson(lessonId);
+            }
+        }
+
+        function saveReadLesson(lessonId) {
+            const readLessons = JSON.parse(localStorage.getItem('readLessons') || '[]');
+            if (!readLessons.includes(lessonId)) {
+                readLessons.push(lessonId);
+                localStorage.setItem('readLessons', JSON.stringify(readLessons));
+            }
+        }
+
+        function markLessonComplete(lessonId) {
+            const badge = document.getElementById(lessonId + '-badge');
+            badge.textContent = 'Completed';
+            badge.className = 'progress-badge badge-completed';
+            
+            // Update stats
+            updateStats();
+            
+            // Save to localStorage
+            localStorage.setItem(lessonId, 'completed');
+        }
+
+        // Flashcards
+        const flashcards = [
+            {
+                question: "What is a variable in Java?",
+                answer: "A variable is a container that holds data which can be changed during program execution. It has a name, a data type, and a value. Variables are used to store information that your program needs to remember and manipulate."
+            },
+            {
+                question: "What are the primitive data types in Java?",
+                answer: "Java has 8 primitive data types: byte, short, int, long (for integers), float, double (for floating-point numbers), boolean (for true/false), and char (for single characters)."
+            },
+            {
+                question: "What is the difference between '==' and '.equals()' in Java?",
+                answer: "'==' compares object references (memory addresses), while '.equals()' compares the actual content/values of objects. For primitive types, use '=='. For objects like Strings, use '.equals()'."
+            },
+            {
+                question: "What is a method in Java?",
+                answer: "A method is a reusable block of code that performs a specific task. It can accept parameters (inputs), execute code, and optionally return a value. Methods help organize code and reduce repetition."
+            },
+            {
+                question: "What is the purpose of the 'public static void main(String[] args)' method?",
+                answer: "This is the entry point of any Java application. 'public' makes it accessible, 'static' allows it to run without creating an object, 'void' means it returns nothing, and 'String[] args' accepts command-line arguments."
+            },
+            {
+                question: "What is the difference between 'if' and 'switch' statements?",
+                answer: "'if' statements evaluate boolean conditions and can handle complex logic. 'switch' statements compare a variable against multiple constant values and are more efficient for checking equality against many options."
+            },
+            {
+                question: "What is a loop and why is it useful?",
+                answer: "A loop is a control structure that repeats a block of code multiple times. It's useful for automating repetitive tasks, iterating through collections, and processing data efficiently without writing duplicate code."
+            },
+            {
+                question: "What is the difference between 'while' and 'for' loops?",
+                answer: "'while' loops continue as long as a condition is true, best for unknown iterations. 'for' loops are ideal when you know how many times to iterate, with initialization, condition, and increment in one line."
+            }
+        ];
+
+        let currentCardIndex = 0;
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+            updateFlashcardStats();
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcards.length - 1) {
+                currentCardIndex++;
+                updateCard();
+            }
+        }
+
+        function previousCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard();
+            }
+        }
+
+        function updateCard() {
+            const flashcard = document.getElementById('flashcard');
+            flashcard.classList.remove('flipped');
+            
+            document.getElementById('flashcard-question').textContent = flashcards[currentCardIndex].question;
+            document.getElementById('flashcard-answer').textContent = flashcards[currentCardIndex].answer;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('total-cards').textContent = flashcards.length;
+        }
+
+        function updateFlashcardStats() {
+            const reviewed = parseInt(localStorage.getItem('flashcardsReviewed') || '0') + 1;
+            localStorage.setItem('flashcardsReviewed', reviewed);
+            updateStats();
+        }
+
+        // Quiz
+        const quizQuestions = [
+            {
+                question: "Which of the following is NOT a primitive data type in Java?",
+                options: ["int", "String", "boolean", "char"],
+                correct: 1
+            },
+            {
+                question: "What is the correct way to declare a variable in Java?",
+                options: [
+                    "variable int age;",
+                    "int age;",
+                    "age int;",
+                    "declare int age;"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which keyword is used to create a constant in Java?",
+                options: ["const", "final", "static", "constant"],
+                correct: 1
+            },
+            {
+                question: "What does the 'void' keyword mean in a method declaration?",
+                options: [
+                    "The method is empty",
+                    "The method returns nothing",
+                    "The method is private",
+                    "The method accepts no parameters"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which loop is guaranteed to execute at least once?",
+                options: ["for loop", "while loop", "do-while loop", "foreach loop"],
+                correct: 2
+            },
+            {
+                question: "What is the output of: System.out.println(5 + 3 + \"Java\");",
+                options: ["53Java", "8Java", "5 + 3Java", "Java8"],
+                correct: 1
+            },
+            {
+                question: "Which operator is used for string concatenation in Java?",
+                options: ["&", "+", ".", "concat"],
+                correct: 1
+            },
+            {
+                question: "What is the default value of a boolean variable in Java?",
+                options: ["true", "false", "null", "0"],
+                correct: 1
+            }
+        ];
+
+        let userAnswers = [];
+
+        function loadQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            userAnswers = new Array(quizQuestions.length).fill(null);
+
+            quizQuestions.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <div class="question-text">
+                        <i class="bi bi-${qIndex + 1}-circle"></i> ${q.question}
+                    </div>
+                    ${q.options.map((option, oIndex) => `
+                        <div class="answer-option" onclick="selectAnswer(${qIndex}, ${oIndex})">
+                            <div class="option-letter">${String.fromCharCode(65 + oIndex)}</div>
+                            <div>${option}</div>
+                        </div>
+                    `).join('')}
+                `;
+                container.appendChild(questionDiv);
+            });
+
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-controls').style.display = 'block';
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            
+            // Update UI
+            const questionDiv = document.querySelectorAll('.quiz-question')[questionIndex];
+            const options = questionDiv.querySelectorAll('.answer-option');
+            
+            options.forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            
+            quizQuestions.forEach((q, qIndex) => {
+                const questionDiv = document.querySelectorAll('.quiz-question')[qIndex];
+                const options = questionDiv.querySelectorAll('.answer-option');
+                
+                options.forEach((opt, oIndex) => {
+                    opt.classList.remove('selected');
+                    if (oIndex === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (oIndex === userAnswers[qIndex]) {
+                        opt.classList.add('incorrect');
+                    }
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                if (userAnswers[qIndex] === q.correct) {
+                    score++;
+                }
+            });
+
+            document.getElementById('final-score').textContent = `${score}/${quizQuestions.length}`;
+            document.getElementById('quiz-results').style.display = 'block';
+            document.getElementById('quiz-controls').style.display = 'none';
+
+            // Update stats
+            const quizzesTaken = parseInt(localStorage.getItem('quizzesTaken') || '0') + 1;
+            localStorage.setItem('quizzesTaken', quizzesTaken);
+            updateStats();
+        }
+
+        function resetQuiz() {
+            loadQuiz();
+        }
+
+        // Stats Management
+        function updateStats() {
+            const lessonsCompleted = document.querySelectorAll('.badge-completed').length;
+            const flashcardsReviewed = parseInt(localStorage.getItem('flashcardsReviewed') || '0');
+            const quizzesTaken = parseInt(localStorage.getItem('quizzesTaken') || '0');
+
+            document.getElementById('lessonsCompleted').textContent = lessonsCompleted;
+            document.getElementById('flashcardsReviewed').textContent = flashcardsReviewed;
+            document.getElementById('quizzesTaken').textContent = quizzesTaken;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            updateCard();
+            displayImportedLessons();
+            
+            // Load saved lesson progress
+            ['lesson1', 'lesson2', 'lesson3', 'lesson4'].forEach(lessonId => {
+                if (localStorage.getItem(lessonId) === 'completed') {
+                    const badge = document.getElementById(lessonId + '-badge');
+                    badge.textContent = 'Completed';
+                    badge.className = 'progress-badge badge-completed';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
